@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Chained joins, step by step</title>
+<meta name="claude:search" content="An interactive SQL visualizer that steps through a social network timeline query with two chained inner joins. The viewer presses Next or Play to see each row match, get copied or get dropped, and can change the user or the join order. Dark blue page with posts, follows and users tables in three colors. Also known as a SQL join explainer.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>Chained joins, step by step</h1>
+  <p>Each join takes the running result and matches it against one more table.</p>
+</header>
+<main>
+  <section class="side">
+    <div id="query" aria-label="Query. Select a line to jump to it."></div>
+    <div class="opts">
+      <label for="user">current_user <select id="user"></select></label>
+      <label for="plan">Order <select id="plan">
+        <option value="written">As written</option>
+        <option value="filterFirst">Filter first</option>
+      </select></label>
+    </div>
+  </section>
+  <section class="stage">
+    <p id="note" aria-live="polite"></p>
+    <div id="inputs"></div>
+    <div id="output"></div>
+    <p class="src">Post 20, user 12 and the first follow are from the book's figure. The other rows are made up.</p>
+  </section>
+</main>
+<nav>
+  <button id="back">Back</button>
+  <button id="play">Play</button>
+  <span id="count"></span>
+  <button id="next" class="main">Next</button>
+</nav>
+<script src="src/data.js"></script>
+<script src="src/engine.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>

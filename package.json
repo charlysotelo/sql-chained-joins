@@ -1,0 +1,7 @@
+{
+  "name": "sql-chained-joins",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Step through a SQL query with chained inner joins, one row at a time",
+  "scripts": { "test": "node --test" }
+}
