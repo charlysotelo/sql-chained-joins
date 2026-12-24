@@ -40,7 +40,8 @@
   }
 
   // rows: running rows. mark(i): class for row i. keys: 'table.column' cells to underline.
-  function tableFigure(title, rows, { tables, op, mark = () => '', keys = [] }) {
+  // leaving: a table whose columns are drawn only so the animation can fold them away.
+  function tableFigure(title, rows, { tables, op, mark = () => '', keys = [], leaving }) {
     const fig = el('figure');
     const cap = el('figcaption', '', title + ' ');
     cap.append(el('span', '', `${rows.length} row${rows.length === 1 ? '' : 's'}`));
@@ -51,19 +52,27 @@
     const head = el('thead');
     const group = el('tr', 'group');
     const names = el('tr');
+    const cls = (t) => t + (t === leaving ? ' leaving' : '');
     tables.forEach((t) => {
       const cols = columns(t, op);
-      const th = el('th', t, t);
+      const th = el('th', cls(t), t);
       th.colSpan = cols.length;
       group.append(th);
-      cols.forEach((c) => names.append(el('th', t, c)));
+      cols.forEach((c) => {
+        const name = el('th', cls(t), c);
+        name.dataset.col = `${t}.${c}`;
+        names.append(name);
+      });
     });
     head.append(group, names);
     const body = el('tbody');
     rows.forEach((row, i) => {
       const tr = el('tr', mark(i));
+      tr.dataset.row = i;
       tables.forEach((t) => columns(t, op).forEach((c) => {
-        tr.append(el('td', t + (keys.includes(`${t}.${c}`) ? ' key' : ''), row[t][c]));
+        const td = el('td', cls(t) + (keys.includes(`${t}.${c}`) ? ' key' : ''), row[t][c]);
+        td.dataset.col = `${t}.${c}`;
+        tr.append(td);
       }));
       body.append(tr);
     });
@@ -107,7 +116,21 @@
     }
     $('inputs').replaceChildren(...inputs);
     const title = op === 'limit' ? 'Final result' : op === 'join' ? 'New running result' : 'Running result';
-    $('output').replaceChildren(tableFigure(title, f.output, { tables: outTables, op, mark }));
+    // SELECT draws the follows columns once more so they can be seen folding away.
+    const fold = op === 'select' && Motion.enabled() && inTables.includes('follows');
+    const output = fold
+      ? tableFigure(title, f.input, { tables: inTables, op, leaving: 'follows' })
+      : tableFigure(title, f.output, { tables: outTables, op, mark });
+    $('output').replaceChildren(output);
+    Motion.play(f, { note: $('note'), inputs, output, fresh: fresh(op) });
+  }
+
+  // Columns that first appear at this step.
+  function fresh(op) {
+    if (op === 'order') return ['posts.timestamp'];
+    if (op !== 'limit') return [];
+    return Object.keys(JoinData).flatMap((t) => columns(t, 'limit')
+      .filter((c) => !columns(t, 'order').includes(c)).map((c) => `${t}.${c}`));
   }
 
   function go(i) { at = Math.max(0, Math.min(frames.length - 1, i)); draw(); }

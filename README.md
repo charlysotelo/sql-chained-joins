@@ -18,6 +18,7 @@ Open `index.html` in a browser. There is nothing to install or build.
 - **Next / Back** or the arrow keys move one step. **Play** runs through them.
 - Select a line of the query to jump to it.
 - **current_user** changes whose timeline is built.
+- Each step is animated: matched rows light up, values fly into the new running result, dropped rows are struck through, the follows columns fold away and rows slide into sorted order. With *reduce motion* turned on in the system settings, the page skips straight to each state.
 - **Order** switches between the order the query is written in and *Filter first*, which starts from the current user's follows. The result is the same, with fewer rows along the way.
 
 ## What to look for
@@ -36,6 +37,7 @@ The page follows the logical order of the query. A real database picks its own o
 - `src/data.js`: the three tables
 - `src/engine.js`: runs the query and records each step
 - `src/app.js`: draws the steps
+- `src/motion.js`: animates the change each step makes
 - `sql/timeline.sql`: the same data and query for SQLite
 
 Run the tests with `npm test` (Node 22).
