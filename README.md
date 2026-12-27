@@ -19,6 +19,7 @@ Open `index.html` in a browser. There is nothing to install or build.
 - Select a line of the query to jump to it.
 - **current_user** changes whose timeline is built.
 - Each step is animated: matched rows light up, values fly into the new running result, dropped rows are struck through, the follows columns fold away and rows slide into sorted order. With *reduce motion* turned on in the system settings, the page skips straight to each state.
+- The sun and moon button switches between light and dark. The choice is shared with the home page.
 - **Order** switches between the order the query is written in and *Filter first*, which starts from the current user's follows. The result is the same, with fewer rows along the way.
 
 ## What to look for
@@ -38,6 +39,8 @@ The page follows the logical order of the query. A real database picks its own o
 - `src/engine.js`: runs the query and records each step
 - `src/app.js`: draws the steps
 - `src/motion.js`: animates the change each step makes
+- `src/theme.js`: the light and dark theme toggle
+- `styles.css`: the look, which matches [charlysotelo.github.io](https://charlysotelo.github.io/) (same fonts, colors and light and dark themes)
 - `sql/timeline.sql`: the same data and query for SQLite
 
 Run the tests with `npm test` (Node 22).

@@ -2,19 +2,47 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width">
-<title>Chained joins, step by step</title>
-<meta name="claude:search" content="An interactive SQL visualizer that steps through a social network timeline query with two chained inner joins. The viewer presses Next or Play to see each row match, get copied or get dropped, and can change the user or the join order. Dark blue page with posts, follows and users tables in three colors. Also known as a SQL join explainer.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chained joins, step by step · Charly Sotelo</title>
+<meta name="claude:search" content="An interactive SQL visualizer that steps through a social network timeline query with two chained inner joins. The viewer presses Next or Play to see each row match, get copied or get dropped, and can change the user or the join order. Styled like the author's portfolio: dark and light themes with a green accent, posts, follows and users tables in three colors. Also known as a SQL join explainer.">
+<meta name="description" content="An interactive explainer that runs a SQL query with two chained inner joins one row at a time.">
+<meta name="theme-color" content="#090d10" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f5f7f2" media="(prefers-color-scheme: light)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23090d10'/%3E%3Cg fill='%234ade80'%3E%3Ccircle cx='12' cy='38' r='3.2'/%3E%3Ccircle cx='22' cy='29' r='3.2'/%3E%3Ccircle cx='32' cy='25' r='3.2'/%3E%3Ccircle cx='42' cy='29' r='3.2'/%3E%3Ccircle cx='52' cy='38' r='3.2'/%3E%3Ccircle cx='17' cy='47' r='2.4' opacity='.55'/%3E%3Ccircle cx='32' cy='41' r='2.4' opacity='.55'/%3E%3Ccircle cx='47' cy='47' r='2.4' opacity='.55'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="styles.css">
+<script>
+  /* Same saved theme as charlysotelo.github.io (same origin), applied before first paint. */
+  try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
 </head>
 <body>
-<header>
-  <h1>Chained joins, step by step</h1>
-  <p>Each join takes the running result and matches it against one more table.</p>
+<header class="site">
+  <div class="wrap site-in">
+    <a class="brand" href="/" aria-label="Charly Sotelo, home">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>Charly Sotelo</span>
+    </a>
+    <a class="back" href="/#projects">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      <span>All projects</span>
+    </a>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch theme">
+      <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+      <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6z"/></svg>
+    </button>
+  </div>
 </header>
-<main>
-  <section class="side">
+<div class="wrap intro">
+  <p class="kind">Interactive explainer · SQL · Databases</p>
+  <h1>Chained joins, step by step</h1>
+  <p class="lede">Each join takes the running result and matches it against one more table. Step through the home timeline query from <cite>Designing Data-Intensive Applications</cite> one row at a time.</p>
+</div>
+<main class="wrap">
+  <section class="side panel">
+    <h2 class="label">Query</h2>
     <div id="query" aria-label="Query. Select a line to jump to it."></div>
     <div class="opts">
       <label for="user">current_user <select id="user"></select></label>
@@ -28,15 +56,16 @@
     <p id="note" aria-live="polite"></p>
     <div id="inputs"></div>
     <div id="output"></div>
-    <p class="src">Post 20, user 12 and the first follow are from the book's figure. The other rows are made up.</p>
+    <p class="src">Post 20, user 12 and the first follow are from the book's figure. The other rows are made up. <a href="https://github.com/charlysotelo/sql-chained-joins">Source on GitHub</a></p>
   </section>
 </main>
-<nav>
-  <button id="back">Back</button>
-  <button id="play">Play</button>
+<nav class="controls" aria-label="Steps">
+  <button id="back" class="btn">Back</button>
+  <button id="play" class="btn">Play</button>
   <span id="count"></span>
-  <button id="next" class="main">Next</button>
+  <button id="next" class="btn primary">Next</button>
 </nav>
+<script src="src/theme.js"></script>
 <script src="src/data.js"></script>
 <script src="src/engine.js"></script>
 <script src="src/motion.js"></script>

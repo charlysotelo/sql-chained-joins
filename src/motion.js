@@ -64,11 +64,16 @@
     ], { delay: delay + i * 70, duration: 420 })));
   }
 
-  // A highlighted cell lights up from the dimmed look.
+  // A highlighted cell lights up from the dimmed look. Colors come from the
+  // stylesheet, so the animation follows the light or dark theme.
   function light(tds, delay = 0) {
-    tds.forEach((td) => anim(td, [
-      { backgroundColor: 'rgba(255, 255, 255, 0)', color: '#b9cbdc' }, { backgroundColor: '#fff', color: '#0a2540' },
-    ], { delay, duration: 320 }));
+    const muted = getComputedStyle(document.documentElement).getPropertyValue('--muted').trim();
+    tds.forEach((td) => {
+      const look = getComputedStyle(td);
+      anim(td, [
+        { backgroundColor: 'rgba(0, 0, 0, 0)', color: muted }, { backgroundColor: look.backgroundColor, color: look.color },
+      ], { delay, duration: 320 });
+    });
   }
 
   function from(f, { output }) {
@@ -157,10 +162,11 @@
       anim(el, [{ opacity: 0, transform: 'translateX(-6px)' }, { opacity: 1, transform: 'none' }],
         { delay: cols.indexOf(el.dataset.col) * 60, duration: 420 });
     });
+    const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
     anim(output, [
-      { boxShadow: '0 0 0 0 rgba(255, 217, 138, 0)' },
-      { boxShadow: '0 0 0 3px rgba(255, 217, 138, .9)', offset: 0.4 },
-      { boxShadow: '0 0 0 0 rgba(255, 217, 138, 0)' },
+      { boxShadow: '0 0 0 0 transparent' },
+      { boxShadow: `0 0 0 3px ${accent}`, offset: 0.4 },
+      { boxShadow: '0 0 0 0 transparent' },
     ], { delay: 300, duration: 1200 });
   }
 
